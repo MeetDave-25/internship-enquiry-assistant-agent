@@ -1,0 +1,89 @@
+{
+    "experiment_date": "2026-12-25T17:13:17.286315",
+    "model": "openai/gpt-oss-20b",
+    "test_email": "\nSubject: Double Payment - Refund Required\n\nHello,\n\nI purchased your premium subscription yesterday,\nbut my payment was deducted twice.\n\nI have attached my transaction details.\nPlease refund the extra amount as soon as possible.\nI am very disappointed with this experience.\n\nRegards,\nCustomer\n",
+    "evaluation_method": {
+        "raw_json": 10,
+        "recoverable_json": 10,
+        "classification": 30,
+        "schema_compliance": 30,
+        "completeness": 20
+    },
+    "results": [
+        {
+            "version": "Version 1 - Basic",
+            "model": "openai/gpt-oss-20b",
+            "raw_response": "```json\n{\n  \"Category\": \"Billing & Refunds\",\n  \"Priority\": \"High\",\n  \"Sentiment\": \"Negative\",\n  \"Summary\": \"Customer was double‑charged for a premium subscription purchased yesterday and requests an immediate refund, expressing disappointment with the service.\",\n  \"RecommendedAction\": [\n    \"Verify the double charge in the payment system.\",\n    \"Issue a refund for the excess amount and confirm the transaction details to the customer.\",\n    \"Apologize for the inconvenience and reassure the customer that the issue has been resolved.\",\n    \"Send a confirmation email with refund details and a brief explanation of how the double charge occurred, if known.\",\n    \"Add a note to the customer's account to prevent future duplicate charges.\"\n  ]\n}\n```",
+            "parsed_response": {
+                "Category": "Billing & Refunds",
+                "Priority": "High",
+                "Sentiment": "Negative",
+                "Summary": "Customer was double‑charged for a premium subscription purchased yesterday and requests an immediate refund, expressing disappointment with the service.",
+                "RecommendedAction": [
+                    "Verify the double charge in the payment system.",
+                    "Issue a refund for the excess amount and confirm the transaction details to the customer.",
+                    "Apologize for the inconvenience and reassure the customer that the issue has been resolved.",
+                    "Send a confirmation email with refund details and a brief explanation of how the double charge occurred, if known.",
+                    "Add a note to the customer's account to prevent future duplicate charges."
+                ]
+            },
+            "raw_json_valid": false,
+            "recoverable_json_valid": true,
+            "schema_valid": false,
+            "schema_errors": [
+                "Missing fields: ['action', 'category', 'priority', 'sentiment', 'summary']",
+                "Unexpected fields: ['Category', 'Priority', 'RecommendedAction', 'Sentiment', 'Summary']",
+                "Invalid category.",
+                "Invalid priority.",
+                "Invalid sentiment.",
+                "Invalid or empty field: summary",
+                "Invalid or empty field: action"
+            ],
+            "classification_correct": false,
+            "completeness": false,
+            "score": 10,
+            "error": null
+        },
+        {
+            "version": "Version 2 - System",
+            "model": "openai/gpt-oss-20b",
+            "raw_response": "```json\n{\n  \"category\": \"Billing\",\n  \"priority\": \"High\",\n  \"sentiment\": \"Negative\",\n  \"summary\": \"Customer reports being double‑charged for a premium subscription and requests an immediate refund.\",\n  \"action\": \"Escalate to the billing department for investigation and refund processing; notify the customer of the steps being taken.\"\n}\n```\n",
+            "parsed_response": {
+                "category": "Billing",
+                "priority": "High",
+                "sentiment": "Negative",
+                "summary": "Customer reports being double‑charged for a premium subscription and requests an immediate refund.",
+                "action": "Escalate to the billing department for investigation and refund processing; notify the customer of the steps being taken."
+            },
+            "raw_json_valid": false,
+            "recoverable_json_valid": true,
+            "schema_valid": true,
+            "schema_errors": [],
+            "classification_correct": true,
+            "completeness": true,
+            "score": 90,
+            "error": null
+        },
+        {
+            "version": "Version 3 - Few Shot",
+            "model": "openai/gpt-oss-20b",
+            "raw_response": "{\"category\":\"Billing\",\"priority\":\"High\",\"sentiment\":\"Negative\",\"summary\":\"Customer reports being charged twice for a premium subscription and requests a refund, expressing disappointment.\",\"action\":\"Verify the duplicate transaction, process the refund, and apologize for the inconvenience.\",\"confidence\":0.97}",
+            "parsed_response": {
+                "category": "Billing",
+                "priority": "High",
+                "sentiment": "Negative",
+                "summary": "Customer reports being charged twice for a premium subscription and requests a refund, expressing disappointment.",
+                "action": "Verify the duplicate transaction, process the refund, and apologize for the inconvenience.",
+                "confidence": 0.97
+            },
+            "raw_json_valid": true,
+            "recoverable_json_valid": true,
+            "schema_valid": true,
+            "schema_errors": [],
+            "classification_correct": true,
+            "completeness": true,
+            "score": 100,
+            "error": null
+        }
+    ]
+}
