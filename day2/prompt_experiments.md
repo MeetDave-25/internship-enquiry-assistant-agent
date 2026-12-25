@@ -1,15 +1,37 @@
 # Day 2 – Prompt Engineering for Agents
 
-## Business Task: AI-Powered Customer Email Classification
-
-### Objective
-Compare three prompt engineering techniques to classify customer emails into categories, determine priority, detect sentiment and recommend appropriate actions.
+**Project:** AI-Powered Customer Email Classification  
+**Author:** Meet Dave  
+**Internship:** AI / Agentic AI Engineering
 
 ---
 
-## Prompt Version 1 – Basic Prompt
+## 1. Objective
 
-**Technique:** Direct prompting
+Compare three prompt engineering techniques to classify customer emails into categories, determine priority, detect sentiment, summarize customer issues and recommend appropriate actions.
+
+The experiment evaluates how different prompting strategies affect the accuracy, consistency and structure of AI-generated responses.
+
+## 2. Business Task
+
+**AI-Powered Customer Email Classification**
+
+The system analyzes incoming customer emails and identifies:
+
+- Category: Sales, Support, Billing, Complaint or General Inquiry.
+- Priority: High, Medium or Low.
+- Sentiment: Positive, Neutral or Negative.
+- Summary: A concise description of the customer's issue.
+- Recommended Action: An appropriate next step.
+- Confidence: An estimated confidence score for the classification (Version 3).
+
+---
+
+## 3. Prompt Engineering Techniques
+
+### Prompt Version 1 – Basic Prompt
+
+**Technique:** Direct Prompting
 
 **Prompt:**
 
@@ -26,13 +48,13 @@ Customer Email:
 {{customer_email}}
 ```
 
-**Purpose:** Establish a baseline using simple instructions without a defined system role or examples.
+**Purpose:**
 
----
+Establish a baseline using simple instructions without a defined system role, detailed classification rules or examples.
 
-## Prompt Version 2 – Role-Based System Prompt
+### Prompt Version 2 – Role-Based System Prompt
 
-**Technique:** System prompting and role assignment
+**Technique:** System Prompting and Role Assignment
 
 **System Prompt:**
 
@@ -87,13 +109,13 @@ Classify this customer email:
 {{customer_email}}
 ```
 
-**Purpose:** Establish a clear AI role, classification rules, allowed categories and a consistent output structure.
+**Purpose:**
 
----
+Establish a clear AI role, classification rules, allowed categories and a consistent output structure.
 
-## Prompt Version 3 – Few-Shot Prompting with Structured JSON
+### Prompt Version 3 – Few-Shot Prompting with Structured JSON
 
-**Technique:** Role-based system prompt + few-shot examples + JSON output contract.
+**Technique:** Role-Based Prompting + Few-Shot Examples + Structured JSON Output
 
 **System Prompt:**
 
@@ -213,26 +235,35 @@ Classify this customer email:
 {{customer_email}}
 ```
 
-**Purpose:** Demonstrate how examples, classification rules and a defined output contract can improve consistency and make AI responses easier to integrate into business applications.
+**Purpose:**
+
+Demonstrate how examples, classification rules and a defined output contract can improve consistency and make AI responses easier to integrate into business applications.
 
 ---
 
-## Common Test Input
+## 4. Common Test Input
 
-Use the exact same email for all three prompt versions.
+The exact same customer email was used for all three prompt versions to maintain a consistent comparison.
 
 **Subject:** Double Payment – Refund Required
 
+```text
 Hello,
 
-I purchased your premium subscription yesterday, but my payment was deducted twice. I have attached my transaction details. Please refund the extra amount as soon as possible. I am very disappointed with this experience.
+I purchased your premium subscription yesterday,
+but my payment was deducted twice.
 
-Regards,  
+I have attached my transaction details.
+Please refund the extra amount as soon as possible.
+I am very disappointed with this experience.
+
+Regards,
 Customer
+```
 
 ---
 
-## Prompt Comparison
+## 5. Prompt Comparison
 
 | Evaluation Criteria | Version 1 | Version 2 | Version 3 |
 |---|---|---|---|
@@ -240,94 +271,188 @@ Customer
 | Defined AI role | No | Yes | Yes |
 | Classification rules | Basic | Detailed | Detailed |
 | Few-shot examples | No | No | Yes |
-| Structured JSON | Requested | Defined | Defined |
+| Structured JSON | Requested | Defined | Strict schema |
 | Confidence field | No | No | Yes |
-
-## Experiment Results
-
-The following results will be completed after executing all three prompts using the same model and test email.
-
-| Metric | Version 1 | Version 2 | Version 3 |
-|---|---|---|---|
-| Correct category | Pending | Pending | Pending |
-| Correct priority | Pending | Pending | Pending |
-| Correct sentiment | Pending | Pending | Pending |
-| Valid JSON | Pending | Pending | Pending |
-| Instruction consistency | Pending | Pending | Pending |
-
-## Conclusion
-
-This experiment compares three prompt engineering approaches, starting with basic instructions and progressing to role-based and few-shot prompting.
-
-The objective is to identify which prompt produces the most accurate, consistent and structured customer email classifications.
-
-The final selection will be based on actual API experiment results rather than assumptions.
 
 ---
 
-## Actual Experiment Results
+## 6. Experiment Configuration
 
-**Model:** openai/gpt-oss-20b
+| Parameter | Configuration |
+|---|---|
+| Model | openai/gpt-oss-20b |
+| API Provider | Groq |
+| Total API calls | 3 |
+| Successful API calls | 3 |
+| Test emails | 1 |
+| Prompt versions | 3 |
+| Output format | JSON |
+| Evaluation | Automated Python evaluation |
 
-**Test Input:** Duplicate payment and refund request.
+---
 
-**Total API calls:** 3
-
-**Successful API calls:** 3
+## 7. Actual Experiment Results
 
 ### Version 1 – Basic Prompt
 
-- Correctly identified the billing issue.
-- Assigned high priority and negative sentiment.
-- Produced a relevant recommended action.
-- Used inconsistent category and field naming.
-- Wrapped JSON in Markdown code fences.
+**Observations:**
 
-**Result:** Content was understandable, but required output cleanup and normalization.
+- Semantically identified the billing and refund issue.
+- Assigned High priority and Negative sentiment.
+- Generated a relevant summary and recommended actions.
+- Used inconsistent field names such as `Category` and `RecommendedAction`.
+- Returned a category value that did not match the allowed category list.
+- Wrapped the JSON response in Markdown code fences.
+
+**Evaluation:**
+
+- Raw JSON validity: Failed.
+- Recoverable JSON: Passed.
+- Schema compliance: Failed.
+- Classification validation: Failed.
+- Completeness: Failed.
+
+**Score: 10/100**
+
+**Result:** The response contained useful information but required output normalization and did not satisfy the standardized output contract.
 
 ### Version 2 – Role-Based System Prompt
 
+**Observations:**
+
 - Correctly classified the email as Billing.
-- Identified high priority and negative sentiment.
-- Produced an appropriate summary and next action.
-- Followed the requested field names.
+- Identified High priority and Negative sentiment.
+- Generated a relevant summary.
+- Recommended escalation to the billing department.
+- Followed the required field names.
 - Returned JSON inside Markdown code fences.
 
-**Result:** Better instruction following than Version 1, but required output cleanup.
+**Evaluation:**
+
+- Raw JSON validity: Failed.
+- Recoverable JSON: Passed.
+- Schema compliance: Passed.
+- Classification validation: Passed.
+- Completeness: Passed.
+
+**Score: 90/100**
+
+**Result:** Role assignment and detailed instructions improved consistency and classification. However, Markdown code fences required additional output cleanup.
 
 ### Version 3 – Few-Shot + Structured JSON
 
-- Correctly classified the email.
-- Followed the required category and priority values.
+**Observations:**
+
+- Correctly classified the email as Billing.
+- Identified High priority and Negative sentiment.
+- Followed the required output structure.
 - Returned all six required fields.
 - Produced directly parseable JSON.
-- Followed the strict JSON Schema.
-- Included a confidence estimate.
+- Passed strict JSON Schema validation.
+- Included a confidence estimate of 0.97.
 
-**Result:** Best-performing version in this experiment.
+**Evaluation:**
 
-### Final Comparison
+- Raw JSON validity: Passed.
+- Recoverable JSON: Passed.
+- Schema compliance: Passed.
+- Classification validation: Passed.
+- Completeness: Passed.
+
+**Score: 100/100**
+
+**Result:** Few-shot examples, detailed classification rules and structured JSON output produced the best result in this experiment.
+
+---
+
+## 8. Automated Evaluation Method
+
+A custom Python evaluation system was implemented to compare the three prompt versions.
+
+The evaluation used five criteria:
+
+| Evaluation Criteria | Weight |
+|---|---:|
+| Raw JSON validity | 10 |
+| Recoverable JSON | 10 |
+| Classification correctness | 30 |
+| Schema compliance | 30 |
+| Output completeness | 20 |
+| **Total** | **100** |
+
+The Python program automatically:
+
+1. Sends the same customer email to all three prompt versions.
+2. Collects the model responses.
+3. Extracts and parses JSON responses.
+4. Validates the required output fields.
+5. Checks category, priority and sentiment values.
+6. Evaluates output completeness.
+7. Calculates a score for each prompt version.
+8. Saves the experiment results in a JSON file.
+
+**Generated result file:**
+
+`day2/results/day2_results.json`
+
+---
+
+## 9. Final Comparison
 
 | Metric | Version 1 | Version 2 | Version 3 |
 |---|---|---|---|
-| Classification | Mostly correct | Correct | Correct |
-| Field consistency | Inconsistent | Consistent | Consistent |
+| Classification validation | Failed | Passed | Passed |
+| Field consistency | Failed | Passed | Passed |
 | Raw JSON parsing | Failed | Failed | Passed |
-| Schema compliance | Failed | Not enforced | Passed |
+| Recoverable JSON | Passed | Passed | Passed |
+| Schema validation | Failed | Passed | Passed |
 | Output cleanup | Required | Required | Not required |
+| Final score | 10/100 | 90/100 | 100/100 |
 
-### Conclusion
+### Final Score Comparison
 
-Based on the actual experiment, Version 3 performed best for this customer email classification task.
+- Version 1 – Basic: 10/100
+- Version 2 – System: 90/100
+- Version 3 – Few-Shot: 100/100
 
-The combination of role-based instructions, few-shot examples and strict JSON Schema produced the most consistent and machine-readable response.
+*These scores represent the project's custom evaluation framework, not general model accuracy.*
 
-Version 1 demonstrated that basic instructions can identify the customer's problem, while Version 2 improved role definition and classification consistency.
+---
 
-Version 3 was the most suitable approach for integration into an automated customer support workflow.
+## 10. Conclusion
 
-**Limitation:** This experiment used one customer email. Additional test cases covering different categories, priorities and sentiments are needed before concluding that Version 3 is universally more accurate.
+This experiment compared three prompt engineering approaches, starting with basic instructions and progressing to role-based and few-shot prompting.
+
+The results showed that basic prompting could generate useful information, but it did not consistently follow the required output structure.
+
+Role-based prompting improved classification consistency and schema compliance.
+
+Few-shot prompting combined with structured JSON output performed best in this particular experiment. It produced a machine-readable response that passed all the implemented evaluation checks.
+
+Based on the actual experiment, **Version 3 was the best-performing prompt**, achieving 100/100 under the project's custom evaluation framework.
+
+This demonstrates the importance of combining clear instructions, examples and structured output requirements when developing AI-powered business applications.
+
+### Limitations
+
+- The experiment used only one customer email.
+- The results do not establish general accuracy across all customer email categories.
+- The confidence score is a model-generated estimate, not a statistically calibrated probability.
+- The evaluation checks output structure and classification labels but does not fully measure the semantic quality of every recommendation.
+
+### Future Improvements
+
+1. Test at least 10–20 customer emails across all five categories.
+2. Include different priority levels and sentiment types.
+3. Evaluate the quality of recommended actions.
+4. Measure classification accuracy using manually verified labels.
+5. Test prompt consistency across multiple runs.
+6. Improve error handling and output validation.
+
+---
 
 **Project:** Day 2 – Prompt Engineering for Agents  
 **Author:** Meet Dave  
 **Internship:** AI / Agentic AI Engineering
+
+**Final Outcome:** Version 3 achieved the highest score in the experiment and was selected as the preferred prompt for the next development stage.
